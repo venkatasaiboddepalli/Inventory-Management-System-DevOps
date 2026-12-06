@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Inventory Management System</h1>
+            <p>Manage products, monitor stock, and track inventory value.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <div class="summary-card">
+                <span class="card-icon">📦</span>
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="card-icon">🗃️</span>
+                <p>Total Stock Units</p>
+                <h2 id="totalStock">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="card-icon">💰</span>
+                <p>Inventory Value</p>
+                <h2 id="inventoryValue">$0.00</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="card-icon">⚠️</span>
+                <p>Low-Stock Products</p>
+                <h2 id="lowStock">0</h2>
+            </div>
+        </section>
+
+        <section id="lowStockAlert" class="stock-alert" aria-live="polite">
+            All products have sufficient stock.
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Add New Product</h2>
+                <p>Enter the product details below.</p>
+            </div>
+
+            <div class="form-grid">
+                <input type="text" id="name" placeholder="Product Name"
+                       maxlength="100" aria-label="Product name">
+                <input type="number" id="quantity" placeholder="Quantity"
+                       min="0" step="1" aria-label="Quantity">
+                <input type="number" id="price" placeholder="Price ($)"
+                       min="0" step="0.01" aria-label="Price">
+                <button onclick="addProduct()">Add Product</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Find Products</h2>
+                <p>Search by product name or sort the inventory alphabetically.</p>
+            </div>
+
+            <div class="search-grid">
+                <input type="text" id="search"
+                       placeholder="Search Product by Name"
+                       aria-label="Search product">
+                <button onclick="searchProduct()">Search</button>
+                <button class="secondary" onclick="sortProducts()">Sort by Name</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Update Product</h2>
+                <p>Enter a product name and the new quantity or price.</p>
+            </div>
+
+            <div class="form-grid">
+                <input type="text" id="updateName"
+                       placeholder="Product Name to Update"
+                       aria-label="Product name to update">
+                <input type="number" id="updateQuantity"
+                       placeholder="New Quantity" min="0" step="1"
+                       aria-label="New quantity">
+                <input type="number" id="updatePrice"
+                       placeholder="New Price ($)" min="0" step="0.01"
+                       aria-label="New price">
+                <button onclick="updateProduct()">Update</button>
+            </div>
+        </section>
+
+        <!-- New Stock Management Section -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Stock Management</h2>
+                <p>Add received stock or record stock that has been sold or removed.</p>
+            </div>
+
+            <form id="stockForm" onsubmit="updateStock(event)">
+                <div class="form-grid">
+                    <input
+                        type="text"
+                        id="stockProductName"
+                        placeholder="Product Name"
+                        maxlength="100"
+                        aria-label="Product name for stock update"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="stockQuantity"
+                        placeholder="Quantity"
+                        min="1"
+                        step="1"
+                        aria-label="Stock quantity"
+                        required
+                    >
+
+                    <select id="stockAction" aria-label="Stock action" required>
+                        <option value="in">Stock In (Add)</option>
+                        <option value="out">Stock Out (Remove)</option>
+                    </select>
+
+                    <button type="submit">Update Stock</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Inventory Overview</h2>
+                <p>Review your current products and stock quantities.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Price ($)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Inventory Management System | Inventory tracking dashboard
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

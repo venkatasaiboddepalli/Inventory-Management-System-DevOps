@@ -1,0 +1,487 @@
+
+/* ===== Global Styles ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #b91c1c;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ===== Header ===== */
+.topbar {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: white;
+    padding: 32px 24px;
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.18);
+}
+
+.topbar > div {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.topbar h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.topbar p {
+    margin-top: 5px;
+    color: #dbeafe;
+    font-size: 16px;
+}
+
+/* ===== Main Layout ===== */
+.container {
+    width: min(1200px, calc(100% - 40px));
+    margin: 30px auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+/* ===== Summary Cards ===== */
+.summary-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eff6ff;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.summary-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.summary-card h2 {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* ===== Low Stock Alert ===== */
+.stock-alert {
+    background: #f0fdf4;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+    border-left: 5px solid #22c55e;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.stock-alert.alert-warning {
+    background: #fff7ed;
+    color: #9a3412;
+    border-color: #fed7aa;
+    border-left-color: #f97316;
+}
+
+/* ===== Content Panels ===== */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+/* ===== Forms and Inputs ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ===== Buttons ===== */
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 19px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+button.secondary {
+    background: #eaf1ff;
+    color: var(--primary-dark);
+}
+
+button.secondary:hover {
+    background: #dbeafe;
+}
+
+/* ===== Inventory Table ===== */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #eff6ff;
+}
+
+th {
+    color: #1e40af;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+}
+
+th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.highlight {
+    background: #fef3c7 !important;
+}
+
+.low-stock {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+/* ===== Notifications ===== */
+.notification {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 14px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.15);
+    color: white;
+    background: var(--success);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.notification.error {
+    background: var(--danger);
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 22px 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== Responsive Layout ===== */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-grid {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .search-grid button:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: calc(100% - 24px);
+        margin: 18px auto;
+    }
+
+    .topbar {
+        padding: 24px 16px;
+    }
+
+    .dashboard {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .form-grid,
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-grid button:last-child {
+        grid-column: auto;
+    }
+
+    .form-grid button,
+    .search-grid button {
+        width: 100%;
+    }
+
+    th, td {
+        padding: 11px 10px;
+    }
+
+    .notification {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+
+/* ===== Product Row Actions ===== */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-button {
+    background: #eaf1ff;
+    color: #1d4ed8;
+    padding: 8px 13px;
+    font-size: 13px;
+}
+
+.edit-button:hover {
+    background: #dbeafe;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 13px;
+    font-size: 13px;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+.notification[hidden] {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ===== Stock Management Form ===== */
+#stockForm {
+    width: 100%;
+    margin-top: 4px;
+}
+
+#stockForm .form-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+}
+
+#stockForm input,
+#stockForm select {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e293b;
+    font: inherit;
+}
+
+#stockForm select {
+    cursor: pointer;
+}
+
+#stockForm input:focus,
+#stockForm select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#stockForm button {
+    min-height: 52px;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    #stockForm .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Product Stock Status Badges ===== */
+.stock-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stock-status.in-stock {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stock-status.low {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.stock-status.out-of-stock {
+    background: #fee2e2;
+    color: #991b1b;
+}
